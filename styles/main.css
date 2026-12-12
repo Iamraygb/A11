@@ -28,7 +28,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     font-size: calc(90% + .2vw);
     line-height: 1.5;
-    width: 80%;
+    width: clamp(80%, 35rem, 96%);
     max-width: 1024px;
     margin: auto;
     border: 2px solid var(--accent-color);
@@ -85,13 +85,6 @@ header {
         padding-bottom: 1em;
     }
 
-   /* Make the Town Hall logo scalable */
-img {
-    float: left;
-    margin: .75em 1em;
-    width: clamp(40px, 10%, 80px);
-    height: auto;
-}
 }
 
 /* Format the main content */
@@ -103,9 +96,7 @@ main {
 
 /* Guest speaker sidebar */
 aside {
-    flex-basis: 25%;
     min-width: 0;
-    padding-right: .75em;
     overflow-wrap: anywhere;
 }
 
@@ -119,11 +110,10 @@ aside img {
 
 /* Main section of the website */
 section {
-    flex-basis: 75%;
     min-width: 0;
     overflow-wrap: anywhere;
 
-    /* Position the featured speaker image */
+    /* Resize the featured speaker photograph */
     img {
         float: right;
         width: clamp(100px, 45%, 250px);
