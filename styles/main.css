@@ -372,3 +372,50 @@ section {
         right: 0;
     }
 }
+
+/* Horizontal navigation on larger screens */
+@media (min-width: 840px) {
+
+    /* Hide the mobile menu controls */
+    #toggle, .menu-btn {
+        display: none;
+    }
+
+    /* Display menu items horizontally */
+    .menu, #toggle:checked ~ .menu {
+        display: flex;
+        position: relative;
+        width: 100%;
+    }
+
+    /* Give each menu item equal space */
+    .menu > li {
+        flex-basis: 20%;
+        text-align: center;
+    }
+
+    /* Adjust spacing between navigation links */
+    .navbar a {
+        margin: 0 1px 2px;
+    }
+
+    .menu > li:first-child > a {
+        margin-left: 0;
+    }
+
+    .menu > li:last-child > a {
+        margin-right: 0;
+    }
+
+    /* Downward pointing triangle */
+    .menu small::after {
+        content: " ▼";
+    }
+
+    /* Display submenus below their menu items */
+    .submenu {
+        top: auto;
+        left: 0;
+        right: 0;
+    }
+}
