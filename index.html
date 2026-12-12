@@ -11,7 +11,13 @@
 
     <link rel="icon" href="Images/favicon.ico">
     <!-- Link to CSS file -->
-    <link rel="stylesheet" href="styles/main.css">
+    
+<!-- SlickNav stylesheet -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/SlickNav/1.0.10/slicknav.min.css">
+
+<!-- Main stylesheet -->
+<link rel="stylesheet" href="styles/main.css">
 </head>
 
 <body>
@@ -214,6 +220,35 @@
     <!-- Copyright information -->
     <p>&copy; Ray Sama Bisong, November 20, 2026</p>
 </footer>
+
+<!-- Load jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Load SlickNav -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/SlickNav/1.0.10/jquery.slicknav.min.js"></script>
+
+<script>
+
+    // Create the mobile navigation menu
+    if (window.jQuery && jQuery.fn.slicknav) {
+
+        $(".navbar .menu").slicknav({
+
+            prependTo: "#mobile-menu",
+            removeClasses: true,
+            duration: 0,
+
+            // Close the other submenu to prevent overlapping
+            beforeOpen: function (button) {
+
+                button.parent().siblings(".slicknav_open")
+                    .children(".slicknav_item").trigger("click");
+
+            }
+        });
+    }
+
+</script>
 
 </body>
 

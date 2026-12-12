@@ -419,3 +419,79 @@ section {
         right: 0;
     }
 }
+
+/* Hide the backup menu when SlickNav loads */
+#mobile-menu:not(:empty) + .navbar {
+    display: none;
+}
+
+/* Match the Town Hall website colors */
+.slicknav_menu {
+    position: relative;
+    background: var(--accent-color);
+}
+
+.slicknav_btn {
+    float: left;
+    background: var(--accent-color);
+}
+
+/* Display an X when the menu is open */
+.slicknav_open .slicknav_icon-bar {
+    display: none;
+}
+
+.slicknav_open .slicknav_icon::before {
+    content: "✕";
+    color: white;
+}
+
+/* Format the mobile navigation */
+.slicknav_nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 40%;
+    overflow: visible;
+    background: var(--accent-color);
+    z-index: 2;
+}
+
+/* Highlight mobile navigation links */
+.slicknav_nav a:hover,
+.slicknav_nav a:focus,
+.slicknav_nav .slicknav_row:hover {
+    background: antiquewhite;
+    color: black;
+}
+
+.slicknav_nav .slicknav_item a {
+    color: inherit;
+    background: transparent;
+}
+
+.slicknav_nav li {
+    position: relative;
+}
+
+/* Position the mobile submenus */
+.slicknav_nav ul {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    margin: 0;
+    background: var(--accent-color);
+}
+
+/* Restore the desktop navigation */
+@media (min-width: 840px) {
+
+    #mobile-menu {
+        display: none;
+    }
+
+    #mobile-menu:not(:empty) + .navbar {
+        display: block;
+    }
+}
