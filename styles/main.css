@@ -361,9 +361,9 @@ section {
     }
 
     /* Downward pointing triangle */
-    .menu small::afte   r {
-        content: " ▼";
-    }
+    .menu small::after {
+    content: " ▼";
+}
 
     /* Display submenus below their menu items */
     .submenu {
