@@ -1,0 +1,280 @@
+/* Remove the browser's default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Default spacing for headings, paragraphs and lists */
+h1, h2, h3, p, ul {
+    padding: .25em 0;
+}
+
+/* Indent the ticket list */
+ul {
+    margin-left: 2em;
+}
+
+/* Website and navigation menu colors */
+:root {
+    --accent-color: #800000;
+    --menu-light: white;
+    --menu-mid: antiquewhite;
+    --menu-dark: black;
+}
+
+/* Set the page width and responsive font size */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: calc(90% + .2vw);
+    line-height: 1.5;
+    width: 80%;
+    max-width: 1024px;
+    margin: auto;
+    border: 2px solid var(--accent-color);
+} 
+
+/* Change link color and style when hovered over or focused */
+a:hover, a:focus {
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+/* Main heading */
+h1 {
+    font-size: 150%;
+}
+
+/* Section headings */
+/* Section headings */
+h2 {
+    font-size: 130%;
+    color: var(--accent-color);
+}
+
+/* Speaker headings */
+h3 {
+    font-size: 105%;
+}
+
+/* Format the header */
+header {
+    display: flow-root;
+    border-bottom: 2px solid var(--accent-color);
+    line-height: 1.2;
+
+    /* Add a gradient to the header background */
+    background-image: linear-gradient(
+        30deg,
+        #f6bb73 0%,
+        white 30%,
+        white 65%,
+        #f6bb73 100%
+    );
+
+    /* Town Hall name */
+    h2 {
+        font-size: 170%;
+        padding-bottom: 0;
+    }
+
+    /* Anniversary message */
+    h3 {
+        font-size: 130%;
+        font-style: italic;
+        padding-bottom: 1em;
+    }
+
+   /* Make the Town Hall logo scalable */
+img {
+    float: left;
+    margin: .75em 1em;
+    width: clamp(40px, 10%, 80px);
+    height: auto;
+}
+}
+
+/* Format the main content */
+/* Place the sidebar and main section side by side */
+main {
+    display: flex;
+    padding: 0 1em 1em;
+}
+
+/* Guest speaker sidebar */
+aside {
+    flex-basis: 25%;
+    min-width: 0;
+    padding-right: .75em;
+    overflow-wrap: anywhere;
+}
+
+/* Guest speaker pictures */
+aside img {
+    width: clamp(40px, 50%, 75px);
+    height: auto;
+    border: 4px double var(--accent-color);
+    border-radius: 10px;
+}
+
+/* Main section of the website */
+section {
+    flex-basis: 75%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    /* Position the featured speaker image */
+    img {
+        float: right;
+        width: clamp(100px, 45%, 250px);
+        height: auto;
+        margin: .5em 0 .5em 1em;
+    }
+}
+
+/* Enlarge the anniversary number */
+.large {
+    font-size: 125%;
+}
+
+/* Format the member's quotation */
+blockquote {
+    font-style: italic;
+    padding: 0 1em;
+}
+
+/* Separate the featured speaker from other content */
+.featured {
+    display: flow-root;
+    border-top: 2px solid var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding: .5em 0;
+}
+
+/* Format the copyright footer */
+footer {
+    background-color: var(--accent-color);
+
+    p {
+        color: white;
+        text-align: center;
+        padding: 1em 0;
+    }
+}
+
+/* Format Scott Sampson's speaker page */
+.speaker {
+
+    /* Presentation title */
+    h1 {
+        color: var(--accent-color);
+    }
+
+    /* Month and speaker name */
+    h2 {
+        color: black;
+    }
+
+    /* Spacing between biography paragraphs */
+    p {
+        padding: .5em 0;
+    }
+}
+    
+/* Adjust the layout for smaller screens */
+@media (max-width: 650px) {
+
+    main {
+        flex-direction: column;
+    }
+
+    aside {
+        padding-right: 0;
+    }
+}
+
+/* Navigation bar colors and spacing */
+.navbar {
+    background-color: var(--accent-color);
+
+    /* Remove default list formatting */
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Format navigation links */
+    a {
+        display: block;
+        padding: 1em;
+        margin: 0 1px 2px;
+        text-decoration: none;
+        color: var(--menu-light);
+    }
+
+    /* Highlight the current and selected links */
+    a:hover, a:focus, a.current {
+        background-color: var(--menu-mid);
+        color: var(--menu-dark);
+    }
+}
+
+/* Display the menu items horizontally */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+
+    /* Give each menu item equal space */
+    & > li {
+        flex-basis: 20%;
+        flex-grow: 1;
+        min-width: 8em;
+        text-align: center;
+    }
+}
+
+/* Position menu items containing dropdowns */
+.menu > li:has(> .submenu) {
+    position: relative;
+
+    /* Space between the text and triangle */
+    small {
+        margin-left: .3em;
+    }
+
+    /* Display dropdown when hovered over or focused */
+    &:hover > .submenu,
+    &:focus-within > .submenu {
+        display: block;
+    }
+}
+
+/* Hide dropdown menus until needed */
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+
+    background-color: var(--accent-color);
+    color: var(--menu-light);
+
+    /* Adjust spacing between dropdown links */
+    & > li a {
+        margin: 0 2px 2px;
+    }
+}
+
+/* Remove extra space on the left of the menu */
+.menu > li:first-child a {
+    margin-left: 0;
+}
+
+/* Remove extra space on the right of the menu */
+.menu > li:last-child a {
+    margin-right: 0;
+}
+
