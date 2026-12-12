@@ -170,101 +170,61 @@ footer {
         padding: .5em 0;
     }
 }
-    
-/* Adjust the layout for smaller screens */
-@media (max-width: 650px) {
+
+/* Mobile layout */
+
+/* Center the header on smaller screens */
+header {
+    text-align: center;
+}
+
+/* Hide the Town Hall logo on small screens */
+header img {
+    display: none;
+}
+
+/* Display the main content before guest speakers */
+main {
+    flex-direction: column-reverse;
+}
+
+/* Separate the main content from the speakers */
+section {
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 1em;
+}
+
+/* Display the logo on larger screens */
+@media (min-width: 600px) {
+
+    header {
+        text-align: left;
+    }
+
+    header img {
+        display: block;
+        float: left;
+        margin: .75em 1em;
+        width: clamp(40px, 10%, 80px);
+        height: auto;
+    }
+}
+
+/* Use two columns when there is enough space */
+@media (min-width: 920px) {
 
     main {
-        flex-direction: column;
+        flex-direction: row;
     }
 
     aside {
-        padding-right: 0;
+        flex-basis: 25%;
+        padding-right: .75em;
+    }
+
+    section {
+        flex-basis: 75%;
+        border-bottom: none;
+        padding-bottom: 0;
     }
 }
-
-/* Navigation bar colors and spacing */
-.navbar {
-    background-color: var(--accent-color);
-
-    /* Remove default list formatting */
-    ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    /* Format navigation links */
-    a {
-        display: block;
-        padding: 1em;
-        margin: 0 1px 2px;
-        text-decoration: none;
-        color: var(--menu-light);
-    }
-
-    /* Highlight the current and selected links */
-    a:hover, a:focus, a.current {
-        background-color: var(--menu-mid);
-        color: var(--menu-dark);
-    }
-}
-
-/* Display the menu items horizontally */
-.menu {
-    display: flex;
-    flex-wrap: wrap;
-
-    /* Give each menu item equal space */
-    & > li {
-        flex-basis: 20%;
-        flex-grow: 1;
-        min-width: 8em;
-        text-align: center;
-    }
-}
-
-/* Position menu items containing dropdowns */
-.menu > li:has(> .submenu) {
-    position: relative;
-
-    /* Space between the text and triangle */
-    small {
-        margin-left: .3em;
-    }
-
-    /* Display dropdown when hovered over or focused */
-    &:hover > .submenu,
-    &:focus-within > .submenu {
-        display: block;
-    }
-}
-
-/* Hide dropdown menus until needed */
-.submenu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 1;
-
-    background-color: var(--accent-color);
-    color: var(--menu-light);
-
-    /* Adjust spacing between dropdown links */
-    & > li a {
-        margin: 0 2px 2px;
-    }
-}
-
-/* Remove extra space on the left of the menu */
-.menu > li:first-child a {
-    margin-left: 0;
-}
-
-/* Remove extra space on the right of the menu */
-.menu > li:last-child a {
-    margin-right: 0;
-}
-
