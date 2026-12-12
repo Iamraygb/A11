@@ -228,3 +228,100 @@ section {
         padding-bottom: 0;
     }
 }
+
+/* Navigation bar */
+.navbar {
+    position: relative;
+    background-color: var(--accent-color);
+}
+
+/* Remove default list formatting */
+.navbar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Navigation links and menu button */
+.navbar a, .menu-btn {
+    display: block;
+    padding: .75em;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.navbar a {
+    margin: 0 2px 2px 0;
+}
+
+/* Highlight selected menu items */
+.navbar a:hover,
+.navbar a:focus,
+.navbar .current {
+    background-color: antiquewhite;
+    color: black;
+}
+
+/* Hide the checkbox */
+#toggle {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Show keyboard focus */
+#toggle:focus-visible + .menu-btn {
+    outline: 2px solid white;
+    outline-offset: -3px;
+}
+
+/* Display the hamburger symbol */
+.menu-btn::before {
+    content: "☰ ";
+}
+
+/* Change the hamburger to an X when opened */
+#toggle:checked + .menu-btn::before {
+    content: "✕ ";
+}
+
+/* Hide menus until they are needed */
+.menu, .submenu {
+    display: none;
+    position: absolute;
+    background-color: var(--accent-color);
+    z-index: 2;
+}
+
+/* Mobile navigation menu */
+.menu {
+    left: 0;
+    width: 40%;
+}
+
+.menu > li {
+    position: relative;
+}
+
+/* Open the menu and submenus */
+#toggle:checked ~ .menu,
+.menu > li:hover > .submenu,
+.menu > li:focus-within > .submenu {
+    display: block;
+}
+
+/* Display submenus to the right */
+.submenu {
+    top: 0;
+    left: 100%;
+    width: 100%;
+}
+
+.submenu li a {
+    margin: 2px;
+}
+
+/* Right pointing triangle */
+.menu small::after {
+    content: " ▶";
+}
