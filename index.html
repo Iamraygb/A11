@@ -27,36 +27,55 @@
     <h3>Celebrating our <em class="large">75</em><sup>th</sup> Year</h3>
     </header>
 
+<!-- Mobile navigation menu -->
+<nav id="mobile-menu" aria-label="Mobile"></nav>
+
 <!-- Main navigation menu -->
 <nav class="navbar" aria-label="Main">
 
+    <!-- Checkbox and button for smaller screens -->
+    <input type="checkbox" id="toggle">
+
+    <label for="toggle" class="menu-btn">Menu</label>
+
     <ul class="menu">
 
-        <!-- Current page -->
+        <!-- Home page -->
         <li>
-            <a class="current" aria-current="page">Home</a>
+            <a href="index.html" class="current"
+               aria-current="page">Home</a>
         </li>
 
-        <!-- Speakers dropdown -->
+        <!-- Speakers submenu -->
         <li>
-            <a href="#">Speakers<small aria-hidden="true">&#9660;</small></a>
+            <a href="#">Speakers<small aria-hidden="true"></small></a>
 
             <ul class="submenu">
+
                 <li>
-                    <a href="Speakers/brancaccio.html">David Brancaccio</a>
+                    <a href="Speakers/brancaccio.html">
+                        David Brancaccio
+                    </a>
                 </li>
 
                 <li>
-                    <a href="Speakers/sorkin.html">Andrew Ross Sorkin</a>
+                    <a href="Speakers/sorkin.html">
+                        Andrew Ross Sorkin
+                    </a>
                 </li>
 
                 <li>
-                    <a href="Speakers/chua.html">Amy Chua</a>
+                    <a href="Speakers/chua.html">
+                        Amy Chua
+                    </a>
                 </li>
 
                 <li>
-                    <a href="Speakers/sampson.html">Scott Sampson</a>
+                    <a href="Speakers/sampson.html">
+                        Scott Sampson
+                    </a>
                 </li>
+
             </ul>
         </li>
 
@@ -69,15 +88,20 @@
             <a href="#">Tickets</a>
         </li>
 
-        <!-- About Us dropdown -->
+        <!-- About Us submenu -->
         <li>
-            <a href="#">About Us<small aria-hidden="true">&#9660;</small></a>
+            <a href="#">About Us<small aria-hidden="true"></small></a>
 
             <ul class="submenu">
+
                 <li><a href="#">Our History</a></li>
+
                 <li><a href="#">Board of Directors</a></li>
+
                 <li><a href="#">Past Speakers</a></li>
+
                 <li><a href="#">Contact Us</a></li>
+
             </ul>
         </li>
 
